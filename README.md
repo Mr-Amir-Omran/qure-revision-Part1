@@ -1,2 +1,2 @@
-# qure-revision-Chapter1
- Qureo Revision (Cahpters 1 only) 
+# qure-revision-Part1
+ Qureo Revision (Chapters 1-4) 

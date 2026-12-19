@@ -51,7 +51,12 @@ code,pre,textarea,.out{font-family:Consolas,"Courier New",monospace}
 .pt{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer;color:var(--tx);font:inherit;text-align:left;transition:.2s}
 .pt:hover{border-color:var(--cy);box-shadow:0 0 18px #19e3ff77;transform:translateY(-2px)}
 .pt b{color:var(--cy);font-size:1.15rem;display:block}.pt em{font-style:normal;color:var(--tx)}
-.pt:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none;border-color:var(--line)}
+.pt{text-decoration:none}
+.lk{border-style:dashed;border-color:#ffa21a99;background:linear-gradient(90deg,#0d1737,#2a1d08)}
+.lk b{color:var(--or)}
+.lk .pg{color:var(--or);text-align:right;font-weight:800}
+.lk .pg small{display:block;color:#25D366;font-weight:600;font-size:.76rem;margin-top:2px}
+.lk:hover{border-color:#25D366;box-shadow:0 0 18px #25d36677}
 .pt .pg{color:var(--or);font-weight:700;font-size:.9rem;white-space:nowrap}
 footer span{color:var(--mu)}footer .nmw{color:#f6fcff}
 .wa{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#04210f;font-weight:800;text-decoration:none;border-radius:999px;padding:8px 16px;font-size:.88rem;box-shadow:0 0 14px #25d36688;white-space:nowrap}
@@ -150,12 +155,12 @@ const partOf=k=>PARTS.findIndex(p=>k>=p[0]&&k<=p[1]);
 function home(){S={};const lg=document.querySelector('header .badge img').src;
 let h=`<div class="hero"><div class="badge"><img src="${lg}" alt="Mr. Amir Omran – Educational Content"></div><div class="hn">Mr. Amir Omran</div><div class="he">Educational Content</div><div class="hl">Learn • Build • Grow</div><h2 style="margin-top:22px">Qureo Practice</h2><div class="mu">1st Secondary · JavaScript · Term 1</div></div><div class="parts">`;
 PARTS.forEach((p,i)=>{let d=0;const t=p[1]-p[0]+1;for(let k=p[0];k<=p[1];k++)if(P[k]!=null)d++;
-h+=OPEN.includes(i)?`<button class="pt" onclick="openPart(${i})"><span><b>Part ${i+1}</b><em>Chapters ${p[0]}:${p[1]}</em></span><span class="pg">${d}/${t} done ▶</span></button>`:`<button class="pt" disabled><span><b>Part ${i+1}</b><em>Chapters ${p[0]}:${p[1]}</em></span><span class="pg">Coming soon</span></button>`});
+h+=OPEN.includes(i)?`<button class="pt" onclick="openPart(${i})"><span><b>Part ${i+1}</b><em>Chapters ${p[0]}:${p[1]}</em></span><span class="pg">${d}/${t} done ▶</span></button>`:`<a class="pt lk" href="https://wa.me/201001453001?text=${encodeURIComponent('Hello Mr. Amir, I would like to unlock Part '+(i+1)+' (Chapters '+p[0]+':'+p[1]+') of Qureo Practice.')}" target="_blank" rel="noopener"><span><b>🔒 Part ${i+1}</b><em>Chapters ${p[0]}:${p[1]}</em></span><span class="pg">Locked<small>Message me on WhatsApp to unlock</small></span></a>`});
 $('#app').innerHTML=h+'</div>'}
 function openPart(i){if(!OPEN.includes(i))return;S={};const p=PARTS[i];let h=`<div class="row" style="margin:0 0 10px"><button class="b g" onclick="home()">◀ All parts</button></div><h2>Part ${i+1} · Chapters ${p[0]}:${p[1]}</h2><div class="grid">`;
 for(let k=p[0];k<=p[1];k++){const c=D.find(x=>x.n===k);
  h+=c?`<button class="ch ${P[k]!=null?'done':''}" onclick="intro(${k})"><b>Chapter ${k}</b><span>${esc(c.t)}${P[k]!=null?' · best '+P[k]+'/'+c.qs.length:''}</span></button>`
- :`<button class="ch" disabled><b>Chapter ${k}</b><span>${esc(TT[k-1])}<br>Coming soon</span></button>`}
+ :`<button class="ch" disabled><b>Chapter ${k}</b><span>${esc(TT[k-1])}<br>Locked</span></button>`}
 $('#app').innerHTML=h+'</div>';window.scrollTo(0,0)}
 function intro(k){const c=D.find(x=>x.n===k);S={ch:k,i:0,first:0};
 $('#app').innerHTML=`<div class="card"><span class="tag">Chapter ${k}</span><h2>${esc(c.t)}</h2><ul class="s">${c.sum.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul><div class="row"><button class="b" onclick="ques()">Start questions ▶</button><button class="b g" onclick="openPart(partOf(${k}))">◀ Back to chapters</button></div></div>`}
